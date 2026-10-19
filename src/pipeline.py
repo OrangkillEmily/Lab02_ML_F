@@ -26,7 +26,7 @@ def run_step(module_name, step_name):
 
 def main():
     print("\n" + "#"*70)
-    print(" HỆ THỐNG PIPELINE TỰ ĐỘNG - DỰ ĐOÁN DOANH THU BÁN LẺ ".center(70))
+    print(" HỆ THỐNG PIPELINE TỰ ĐỘNG - DỰ BÁO CHI TIÊU KHÁCH HÀNG ".center(70))
     print("#"*70)
     
     total_start = time.time()

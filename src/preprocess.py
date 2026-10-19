@@ -4,84 +4,63 @@ import numpy as np
 import pickle
 from src.utils import train_test_split_custom
 
-FORBIDDEN_COLUMNS = ['InvoiceNo', 'StockCode', 'Description', 'Quantity', 'UnitPrice', 'Sales']
+# Cập nhật danh sách Cột Cấm: Ngăn chặn tuyệt đối việc rò rỉ biến mục tiêu hoặc ID vào tập huấn luyện
+FORBIDDEN_COLUMNS = ['Transaction ID', 'Customer ID', 'Item Purchased', 'Purchase Amount (₹)']
 
 def clean_data(df):
-    print("Đang làm sạch dữ liệu: Xử lý missing values và hóa đơn lỗi...")
-    # Bỏ hóa đơn hủy hoặc đơn giá ảo
-    df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)].copy()
-    # Bỏ các dòng thiếu ID khách hàng
-    df = df.dropna(subset=['CustomerID']).copy()
+    print("Đang làm sạch dữ liệu: Xử lý missing values...")
+    # Điền khuyết cho các cột của Dataset mới
+    df['Online Store'] = df['Online Store'].fillna('Offline/In-Store')
+    df['Festival/Sale'] = df['Festival/Sale'].fillna('Standard Day')
+    df['Delivery Speed'] = df['Delivery Speed'].fillna('Not Applicable')
+    df['Size'] = df['Size'].fillna('Standard/Free Size')
     return df
 
 def add_time_features(df):
     print("Đang trích xuất đặc trưng thời gian...")
-    df['Sales'] = df['Quantity'] * df['UnitPrice']
-    df['InvoiceDate'] = pd.to_datetime(df['InvoiceDate'])
-    df['Month'] = df['InvoiceDate'].dt.month
-    df['Day'] = df['InvoiceDate'].dt.day
-    df['DayOfWeek'] = df['InvoiceDate'].dt.dayofweek
+    df['Purchase Date'] = pd.to_datetime(df['Purchase Date'])
+    df['Month'] = df['Purchase Date'].dt.month
+    df['Day'] = df['Purchase Date'].dt.day
+    df['DayOfWeek'] = df['Purchase Date'].dt.dayofweek
     return df
 
 def add_aggregate_features_and_encode(train_df, test_df):
-    train = train_df.copy()
-    test = test_df.copy()
-    mappings = {}
-    
-    # Mã hóa Country
-    unique_countries = train['Country'].unique()
-    country_to_int = {country: idx for idx, country in enumerate(unique_countries)}
-    mappings['country_encode'] = country_to_int
-    
-    # ĐẶC TRƯNG MỚI: Lịch sử CHI TIÊU trung bình theo Quốc gia
-    country_avg_sales = train.groupby('Country')['Sales'].mean().to_dict()
-    global_avg_sales = float(train['Sales'].mean()) 
-    mappings['country_avg_sales'] = country_avg_sales
-    mappings['global_avg_sales'] = global_avg_sales
-
-    for df in [train, test]:
-        df['Country_Encoded'] = df['Country'].map(country_to_int).fillna(-1)
-        df['Country_Historical_Avg_Sales'] = df['Country'].map(country_avg_sales).fillna(global_avg_sales)
-        
-    return train, test, mappings
-
-"""
-def add_aggregate_features_and_encode(train_df, test_df):
-    
-    Học hỏi từ nhóm bạn: Tính toán đặc trưng trung bình và Label Encoding CHỈ từ tập Train,
-    sau đó áp dụng sang tập Test để chống Data Leakage.
-   
+    """
+    Tính toán đặc trưng trung bình và Label Encoding 
+    CHỈ từ tập Train, sau đó áp dụng sang tập Test để chống Data Leakage tuyệt đối.
+    """
     print("Đang mã hóa và tạo đặc trưng Lịch sử (Aggregate Features)...")
     train = train_df.copy()
     test = test_df.copy()
-    
     mappings = {}
     
-    # 1. Mã hóa Country (Label Encoding)
-    unique_countries = train['Country'].unique()
-    country_to_int = {country: idx for idx, country in enumerate(unique_countries)}
-    mappings['country_encode'] = country_to_int
+    # 1. Mã hóa các biến Phân loại (Categorical)
+    categorical_cols = [
+        'Gender', 'Location', 'Online/Offline', 
+        'Category', 'Brand', 'Subscription Status', 'Frequency of Purchases'
+    ]
     
-    # 2. Tạo đặc trưng "Trung bình số lượng mua của từng Quốc gia" (dựa trên Train)
-    country_avg_qty = train.groupby('Country')['Quantity'].mean().to_dict()
-    global_avg_qty = float(train['Quantity'].mean()) # Dùng nếu Test có Quốc gia lạ
-    mappings['country_avg_qty'] = country_avg_qty
-    mappings['global_avg_qty'] = global_avg_qty
-
-    # 3. Áp dụng các từ điển vào Train và Test
-    for df in [train, test]:
-        # Map Country -> Số. Nếu gặp nước lạ ở Test, gom vào nhóm -1
-        df['Country_Encoded'] = df['Country'].map(country_to_int).fillna(-1)
-        # Map Country -> Số lượng trung bình lịch sử
-        df['Country_Historical_Avg_Qty'] = df['Country'].map(country_avg_qty).fillna(global_avg_qty)
+    for col in categorical_cols:
+        # Lấy từ vựng chỉ từ tập Train
+        unique_vals = train[col].unique()
+        val_to_int = {val: idx for idx, val in enumerate(unique_vals)}
+        mappings[f'{col}_encode'] = val_to_int
         
-        # Đặc trưng phái sinh: Doanh thu kỳ vọng = Đơn giá lịch sử (Trung bình) * Số lượng lịch sử
-        # (Lưu ý: Thực tế ta có UnitPrice trong hóa đơn mới, nên lấy UnitPrice * Qty Lịch sử)
-        df['Expected_Revenue'] = df['UnitPrice'] * df['Country_Historical_Avg_Qty']
-
-    return train, test, mappings
+        # Map vào Train và Test. Nếu Test có giá trị lạ (chưa từng thấy ở Train), gom thành -1
+        train[f'{col}_Encoded'] = train[col].map(val_to_int).fillna(-1).astype(int)
+        test[f'{col}_Encoded'] = test[col].map(val_to_int).fillna(-1).astype(int)
     
-"""
+    # 2. Đặc trưng mới: Mức chi tiêu trung bình lịch sử theo Khu vực (Location)
+    location_avg_amt = train.groupby('Location')['Purchase Amount (₹)'].mean().to_dict()
+    global_avg_amt = float(train['Purchase Amount (₹)'].mean()) 
+    
+    mappings['location_avg_amt'] = location_avg_amt
+    mappings['global_avg_amt'] = global_avg_amt
+
+    for df in [train, test]:
+        df['Location_Historical_Avg_Amount'] = df['Location'].map(location_avg_amt).fillna(global_avg_amt)
+        
+    return train, test, mappings
 
 def assert_no_leakage(feature_columns):
     """Lập trình phòng thủ (Defensive Programming) - Ngăn chặn rò rỉ dữ liệu"""
@@ -93,13 +72,13 @@ def main():
     current_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(current_dir)
     
-    raw_data_path = os.path.join(project_root, 'data', 'raw', 'online_retail.csv')
+    raw_data_path = os.path.join(project_root, 'data', 'raw', 'customer_shopping_behavior.csv')
     processed_dir = os.path.join(project_root, 'data', 'processed')
     if not os.path.exists(processed_dir):
         os.makedirs(processed_dir)
 
     # 1. Đọc và Tiền xử lý cơ bản
-    df = pd.read_csv(raw_data_path, encoding='unicode_escape')
+    df = pd.read_csv(raw_data_path)
     df = clean_data(df)
     df = add_time_features(df)
     
@@ -111,14 +90,21 @@ def main():
     train_processed, test_processed, mappings = add_aggregate_features_and_encode(train_df, test_df)
     
     # 4. Tách X (Đặc trưng) và y (Mục tiêu)
-    feature_cols = ['Month', 'Day', 'DayOfWeek', 'Country_Encoded', 'Country_Historical_Avg_Sales']
-    target_col = 'Sales'
+    feature_cols = [
+        'Age', 'Quantity', 'Discount (%)', 'Previous Purchases', 'Review Rating',
+        'Month', 'Day', 'DayOfWeek', 
+        'Gender_Encoded', 'Location_Encoded', 'Online/Offline_Encoded', 
+        'Category_Encoded', 'Brand_Encoded', 'Subscription Status_Encoded', 'Frequency of Purchases_Encoded',
+        'Location_Historical_Avg_Amount'
+    ]
+    target_col = 'Purchase Amount (₹)'
     
     assert_no_leakage(feature_cols)
     
     X_train = train_processed[feature_cols]
     X_test = test_processed[feature_cols]
     
+    # Chuẩn hóa biến mục tiêu bằng Logarit để xử lý độ lệch phân phối
     y_train = np.log1p(train_processed[target_col])
     y_test = np.log1p(test_processed[target_col])
     
@@ -139,4 +125,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

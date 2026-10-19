@@ -5,7 +5,7 @@ import pandas as pd
 import time
 from datetime import datetime
 
-# Nạp 4 thuật toán "tự code" từ src/models
+# Nạp 4 thuật toán từ src/models
 from src.models.linear_regression import LinearRegression
 from src.models.decision_tree import DecisionTree
 from src.models.random_forest import RandomForest
@@ -27,7 +27,7 @@ def save_model(model, filename, models_dir):
         pickle.dump(model, f)
 
 def log_experiment(log_file, hyperparams, execution_times):
-    """Ghi nhận lịch sử thử nghiệm (Experimentation) vào docs/experiment_logs.csv[cite: 1]"""
+    """Ghi nhận lịch sử thử nghiệm (Experimentation) vào docs/experiment_logs.csv"""
     print(f" Đang ghi log thử nghiệm vào {log_file}...")
     log_dir = os.path.dirname(log_file)
     if not os.path.exists(log_dir):
@@ -44,7 +44,7 @@ def log_experiment(log_file, hyperparams, execution_times):
     
     df_log = pd.DataFrame([log_entry])
     file_exists = os.path.isfile(log_file)
-    # Mode 'a' (append) giúp ghi nối tiếp các lần chạy khác nhau mà không xóa dữ liệu cũ
+    # Mode 'a' (append) giúp ghi nối tiếp
     df_log.to_csv(log_file, mode='a', header=not file_exists, index=False, encoding='utf-8')
 
 def main():
@@ -69,8 +69,7 @@ def main():
         print(" Không tìm thấy dữ liệu. Vui lòng chạy tiền xử lý trước!")
         return
 
-    # 3. Đăng ký cấu hình 4 mô hình
-    # Lưu ý: Linear Regression nay đã dùng Normal Equation nên fit_intercept=True là đủ.
+    # 3. Đăng ký cấu hình 4 mô hình tự động đọc từ YAML
     models = {
         "Linear Regression": (
             LinearRegression(fit_intercept=True),
@@ -80,7 +79,7 @@ def main():
             DecisionTree(
                 max_depth=hp['decision_tree']['max_depth'], 
                 min_samples_split=hp['decision_tree']['min_samples_split'],
-                max_features='sqrt'
+                max_features=hp['decision_tree'].get('max_features', 'sqrt')
             ),
             "decision_tree.pkl"
         ),
@@ -89,7 +88,7 @@ def main():
                 n_trees=hp['random_forest']['n_trees'], 
                 max_depth=hp['random_forest']['max_depth'], 
                 min_samples_split=hp['random_forest']['min_samples_split'],
-                max_features='sqrt',
+                max_features=hp['random_forest'].get('max_features', 'sqrt'),
                 n_jobs=2
             ),
             "random_forest.pkl"
@@ -100,8 +99,8 @@ def main():
                 learning_rate=hp['xgboost']['learning_rate'], 
                 max_depth=hp['xgboost']['max_depth'], 
                 min_samples_split=hp['xgboost']['min_samples_split'],
-                max_features='sqrt',
-                subsample=0.8
+                max_features=hp['xgboost'].get('max_features', 'sqrt'),
+                subsample=hp['xgboost'].get('subsample', 0.8)
             ),
             "xgboost.pkl"
         )
@@ -113,23 +112,16 @@ def main():
 
     execution_times = {}
 
-    # 4. Vòng lặp huấn luyện, tính thời gian và lưu mô hình (Phong cách MLOps)
+    # 4. Vòng lặp huấn luyện
     for i, (name, (model, filename)) in enumerate(models.items(), 1):
         print(f"  [{i}/4] Đang huấn luyện {name}...", end=" ", flush=True)
         
-        # Bắt đầu đo thời gian
         t0 = time.time()
-        
-        # Huấn luyện
         model.fit(X_train, y_train)
-        
-        # Kết thúc đo thời gian
         elapsed = time.time() - t0
         execution_times[name] = elapsed
         
-        # Lưu file .pkl
         save_model(model, filename, models_dir)
-        
         print(f"XONG! (Mất {elapsed:.2f}s) -> Đã lưu {filename}")
 
     # 5. Ghi log thí nghiệm

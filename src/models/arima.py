@@ -4,15 +4,15 @@ from src.models.linear_regression import LinearRegression
 
 def forecast_next_7_days(df):
     """
-    Dự báo tổng doanh thu 7 ngày tới bằng thuật toán Tự hồi quy (Autoregressive - AR).
+    Dự báo tổng chi tiêu 7 ngày tới bằng thuật toán Tự hồi quy (Autoregressive - AR).
     Tái Sử dụng class LinearRegression.
     """
-    # 1. Tính tổng doanh thu theo ngày
-    df_daily = df.groupby(df['InvoiceDate'].dt.date)['Sales'].sum().reset_index()
-    df_daily['InvoiceDate'] = pd.to_datetime(df_daily['InvoiceDate'])
-    df_daily = df_daily.sort_values('InvoiceDate')
+    # 1. Tính tổng chi tiêu theo ngày (CẬP NHẬT TÊN CỘT)
+    df_daily = df.groupby(df['Purchase Date'].dt.date)['Purchase Amount (₹)'].sum().reset_index()
+    df_daily['Purchase Date'] = pd.to_datetime(df_daily['Purchase Date'])
+    df_daily = df_daily.sort_values('Purchase Date')
     
-    y = df_daily['Sales'].values
+    y = df_daily['Purchase Amount (₹)'].values
     
     # 2. Tạo tập dữ liệu trượt (Sliding Window) với lag = 7
     window_size = 7
@@ -33,19 +33,16 @@ def forecast_next_7_days(df):
     forecasts = []
     
     for _ in range(7):
-        # Predict yêu cầu mảng 2D
         pred = model.predict(last_window.reshape(1, -1))[0]
-        # Đảm bảo doanh thu không âm
         pred = max(0, pred)
         forecasts.append(pred)
-        # Trượt window lên 1 bước (bỏ ngày cũ nhất, thêm ngày vừa dự đoán)
         last_window = np.append(last_window[1:], pred)
         
     # 5. Định dạng kết quả
-    last_date = df_daily['InvoiceDate'].max()
+    last_date = df_daily['Purchase Date'].max()
     future_dates = [last_date + pd.Timedelta(days=i) for i in range(1, 8)]
     
     return pd.DataFrame({
         'Ngày': future_dates,
-        'Dự báo Doanh thu ($)': forecasts
+        'Dự báo Chi tiêu (₹)': forecasts # Đổi ký hiệu tiền tệ
     })
