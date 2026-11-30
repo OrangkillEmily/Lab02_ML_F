@@ -1,0 +1,90 @@
+
+EDA completed: 10000 rows, 26 columns
+
+
+======================== PREPROCESSING ========================
+Đang làm sạch dữ liệu: Xử lý missing values...
+Đang trích xuất đặc trưng thời gian...
+Đang chia tách Train/Test (80-20)...
+Đang mã hóa và tạo đặc trưng Lịch sử (Aggregate Features)...
+    -> [OK] Kiểm tra rò rỉ: Dữ liệu an toàn.
+[*] Đang lưu các ma trận và từ điển mappings vào /mnt/data/lab02_inspect/Lab02_ML_F/data/processed...
+
+ ĐÃ HOÀN TẤT TIỀN XỬ LÝ NÂNG CAO!
+    - Kích thước tập X_train: (8000, 16)
+    - Kích thước tập X_test:  (2000, 16)
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+
+======================== TRAINING ========================
+ Đang đọc cấu hình siêu tham số từ config.yaml...
+ Đang tải X_train và y_train từ /mnt/data/lab02_inspect/Lab02_ML_F/data/processed...
+
+============================================================
+        BẮT ĐẦU HUẤN LUYỆN 4 MÔ HÌNH (FROM SCRATCH)         
+============================================================
+  [1/4] Đang huấn luyện Linear Regression... XONG! (Mất 0.01s) -> Đã lưu linear_regression.pkl
+  [2/4] Đang huấn luyện Decision Tree... XONG! (Mất 0.07s) -> Đã lưu decision_tree.pkl
+  [3/4] Đang huấn luyện Random Forest... [*] Đang huấn luyện Random Forest bằng Joblib...
+XONG! (Mất 11.66s) -> Đã lưu random_forest.pkl
+  [4/4] Đang huấn luyện XGBoost... XONG! (Mất 1.68s) -> Đã lưu xgboost.pkl
+------------------------------------------------------------
+ Đang ghi log thử nghiệm vào /mnt/data/lab02_inspect/Lab02_ML_F/reports/experiment_logs.csv...
+
+ ĐÃ HOÀN TẤT HUẤN LUYỆN!
+    - Tổng thời gian huấn luyện: 13.42 giây
+    - Toàn bộ mô hình nằm tại: /mnt/data/lab02_inspect/Lab02_ML_F/models
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+
+======================== EVALUATION ========================
+ Đang tải dữ liệu Train và Test từ /mnt/data/lab02_inspect/Lab02_ML_F/data/processed...
+
+ ĐANG ĐÁNH GIÁ CÁC MÔ HÌNH (TRAIN vs TEST)...
+    -> Đang chạy dự đoán với Linear_Regression...
+    -> Đang chạy dự đoán với Decision_Tree...
+    -> Đang chạy dự đoán với Random_Forest...
+    -> Đang chạy dự đoán với XGBoost...
+
+=====================================================================================
+================ BẢNG XẾP HẠNG HIỆU NĂNG CÁC MÔ HÌNH (TRAIN vs TEST) ================
+=====================================================================================
+| Run_ID                 | Mô hình           |   Train MAE |   Test MAE |    Train MSE |     Test MSE |   Train RMSE |   Test RMSE |   Train R2 |   Test R2 |
+|:-----------------------|:------------------|------------:|-----------:|-------------:|-------------:|-------------:|------------:|-----------:|----------:|
+| 20261115_164245_fd8ec4 | XGBoost           |    608.2293 |   677.0358 | 1233036.1983 | 1566834.7034 |    1110.4216 |   1251.7327 |     0.7235 |    0.6318 |
+| 20261115_164245_fd8ec4 | Random_Forest     |    671.1076 |   797.7707 | 1649797.5642 | 2192947.6084 |    1284.4445 |   1480.8604 |     0.6301 |    0.4846 |
+| 20261115_164245_fd8ec4 | Decision_Tree     |    859.9977 |   936.4060 | 2422535.9412 | 2770545.9381 |    1556.4498 |   1664.4957 |     0.4568 |    0.3489 |
+| 20261115_164245_fd8ec4 | Linear_Regression |   1133.5668 |  1115.1189 | 3466187.8214 | 3371461.5028 |    1861.7701 |   1836.1540 |     0.2228 |    0.2076 |
+=====================================================================================
+
+ KẾT LUẬN: XGBoost là mô hình tốt nhất thực tế với Test R2 = 0.6318
+
+ Biểu đồ đánh giá đã được lưu tại: /mnt/data/lab02_inspect/Lab02_ML_F/docs/images
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

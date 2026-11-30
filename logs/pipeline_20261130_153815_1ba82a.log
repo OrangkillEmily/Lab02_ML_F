@@ -1,0 +1,51 @@
+
+EDA completed: 10000 rows, 26 columns
+
+
+======================== PREPROCESSING ========================
+Đang làm sạch dữ liệu: Xử lý missing values...
+Đang trích xuất đặc trưng thời gian...
+Đang chia tách Train/Test (80-20)...
+Đang mã hóa và tạo đặc trưng Lịch sử (Aggregate Features)...
+    -> [OK] Kiểm tra rò rỉ: Dữ liệu an toàn.
+[*] Đang lưu các ma trận và từ điển mappings vào C:\ML\Lab02_ML_Fi\data\processed...
+
+ ĐÃ HOÀN TẤT TIỀN XỬ LÝ NÂNG CAO!
+    - Kích thước tập X_train: (8000, 16)
+    - Kích thước tập X_test:  (2000, 16)
+
+
+======================== TRAINING ========================
+ Đang đọc cấu hình siêu tham số từ config.yaml...
+ Đang tải X_train và y_train từ C:\ML\Lab02_ML_Fi\data/processed...
+
+============================================================
+        BẮT ĐẦU HUẤN LUYỆN 4 MÔ HÌNH (FROM SCRATCH)         
+============================================================
+  [1/4] Đang huấn luyện Linear Regression... XONG! (Mất 0.00s) -> Đã lưu linear_regression.pkl
+  [2/4] Đang huấn luyện Decision Tree... XONG! (Mất 0.03s) -> Đã lưu decision_tree.pkl
+  [3/4] Đang huấn luyện Random Forest... [*] Đang huấn luyện Random Forest bằng Joblib...
+XONG! (Mất 6.30s) -> Đã lưu random_forest.pkl
+  [4/4] Đang huấn luyện XGBoost... XONG! (Mất 0.92s) -> Đã lưu xgboost.pkl
+------------------------------------------------------------
+ Đang ghi log thử nghiệm vào C:\ML\Lab02_ML_Fi\reports/experiment_logs.csv...
+
+ ĐÃ HOÀN TẤT HUẤN LUYỆN!
+    - Tổng thời gian huấn luyện: 7.25 giây
+    - Toàn bộ mô hình nằm tại: C:\ML\Lab02_ML_Fi\models
+
+
+======================== EVALUATION ========================
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\ML\Lab02_ML_Fi\src\evaluate.py", line 167, in <module>
+    main()
+  File "C:\ML\Lab02_ML_Fi\src\evaluate.py", line 62, in main
+    print(f" \u0110ang t\u1ea3i d\u1eef li\u1ec7u Train v� Test t\u1eeb {processed_dir}...")
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u0110' in position 1: character maps to <undefined>
+
+PIPELINE ERROR: Giai đoạn EVALUATION thất bại. Xem C:\ML\Lab02_ML_Fi\logs\pipeline_20261130_153815_1ba82a.log

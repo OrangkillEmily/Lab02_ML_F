@@ -1,0 +1,36 @@
+{
+  "run_id": "20261130_153350_989d68",
+  "project": "Lab02 - Retail Spending Prediction",
+  "started_at": "2026-11-30T15:33:50",
+  "status": "FAILED",
+  "steps": [
+    {
+      "step": "EDA",
+      "status": "SUCCESS",
+      "started_at": "2026-11-30T15:33:50",
+      "duration_seconds": 18.291,
+      "finished_at": "2026-11-30T15:34:08",
+      "output": {
+        "rows": 10000,
+        "columns": 26,
+        "figures": [
+          "correlation_heatmap.png",
+          "outlier_boxplots.png",
+          "timeseries_trends.png",
+          "top_products.png"
+        ]
+      }
+    },
+    {
+      "step": "PREPROCESSING",
+      "module": "src.preprocess",
+      "status": "FAILED",
+      "started_at": "2026-11-30T15:34:08",
+      "duration_seconds": 10.365,
+      "finished_at": "2026-11-30T15:34:19",
+      "return_code": 1
+    }
+  ],
+  "finished_at": "2026-11-30T15:34:19",
+  "error": "Giai đoạn PREPROCESSING thất bại. Xem C:\\ML\\Lab02_ML_Fi\\logs\\pipeline_20261130_153350_989d68.log"
+}

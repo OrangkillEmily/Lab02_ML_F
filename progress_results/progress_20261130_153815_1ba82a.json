@@ -1,0 +1,54 @@
+{
+  "run_id": "20261130_153815_1ba82a",
+  "project": "Lab02 - Retail Spending Prediction",
+  "started_at": "2026-11-30T15:38:15",
+  "status": "FAILED",
+  "steps": [
+    {
+      "step": "EDA",
+      "status": "SUCCESS",
+      "started_at": "2026-11-30T15:38:15",
+      "duration_seconds": 1.832,
+      "finished_at": "2026-11-30T15:38:17",
+      "output": {
+        "rows": 10000,
+        "columns": 26,
+        "figures": [
+          "correlation_heatmap.png",
+          "outlier_boxplots.png",
+          "timeseries_trends.png",
+          "top_products.png"
+        ]
+      }
+    },
+    {
+      "step": "PREPROCESSING",
+      "module": "src.preprocess",
+      "status": "SUCCESS",
+      "started_at": "2026-11-30T15:38:17",
+      "duration_seconds": 0.564,
+      "finished_at": "2026-11-30T15:38:18",
+      "return_code": 0
+    },
+    {
+      "step": "TRAINING",
+      "module": "src.train",
+      "status": "SUCCESS",
+      "started_at": "2026-11-30T15:38:18",
+      "duration_seconds": 8.764,
+      "finished_at": "2026-11-30T15:38:27",
+      "return_code": 0
+    },
+    {
+      "step": "EVALUATION",
+      "module": "src.evaluate",
+      "status": "FAILED",
+      "started_at": "2026-11-30T15:38:27",
+      "duration_seconds": 1.687,
+      "finished_at": "2026-11-30T15:38:29",
+      "return_code": 1
+    }
+  ],
+  "finished_at": "2026-11-30T15:38:29",
+  "error": "Giai đoạn EVALUATION thất bại. Xem C:\\ML\\Lab02_ML_Fi\\logs\\pipeline_20261130_153815_1ba82a.log"
+}

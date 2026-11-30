@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Báo cáo Lab02 - 20261130_154544_cac28d</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 25px;
+    line-height: 1.7;
+    color: #222;
+}
+
+h1, h2 {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+}
+
+h3, h4 {
+    color: #263b5a;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background: #f1f1f1;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 15px auto;
+}
+
+pre {
+    background: #f5f5f5;
+    padding: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border-radius: 5px;
+}
+
+code {
+    overflow-wrap: anywhere;
+}
+
+@media print {
+    img {
+        max-width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+<h1>BÁO CÁO THỰC NGHIỆM LAB02</h1>
+<h2>1. Thông tin lần chạy</h2>
+<ul>
+<li>Run ID: <code>20261130_154544_cac28d</code></li>
+<li>Project: Lab02 - Retail Spending Prediction</li>
+<li>Trạng thái: <strong>SUCCESS</strong></li>
+<li>Thời gian bắt đầu: 2026-11-30T15:45:44</li>
+<li>Thời gian kết thúc: 2026-11-30T15:46:04</li>
+</ul>
+<h2>2. Tổng quan Pipeline</h2>
+<p>EDA → Preprocessing → Training → Evaluation</p>
+<p>Pipeline thực hiện lần lượt các giai đoạn phân tích dữ liệu, tiền xử lý, huấn luyện và đánh giá mô hình.</p>
+<h2>3. Tiến trình thực hiện</h2>
+<table>
+<tr>
+<th>STT</th>
+<th>Bước thực hiện</th>
+<th>Trạng thái</th>
+<th>Thời gian (s)</th>
+</tr>
+<tr>
+<td>1</td>
+<td>EDA</td>
+<td>SUCCESS</td>
+<td>2.167</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PREPROCESSING</td>
+<td>SUCCESS</td>
+<td>0.55</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TRAINING</td>
+<td>SUCCESS</td>
+<td>8.596</td>
+</tr>
+<tr>
+<td>4</td>
+<td>EVALUATION</td>
+<td>SUCCESS</td>
+<td>6.463</td>
+</tr>
+</table>
+<h2>4. Giải thích các giai đoạn</h2>
+<h3>4.1. Exploratory Data Analysis - Phân tích dữ liệu</h3>
+<p><strong>Mục đích:</strong> Khảo sát cấu trúc dữ liệu, phân bố các thuộc tính và mối quan hệ giữa các biến.</p>
+<p><strong>Input:</strong> Tập dữ liệu customer_shopping_behavior.csv trong data/raw.</p>
+<p><strong>Cách thực hiện:</strong> Đọc dữ liệu, kiểm tra thông tin tổng quan, phân tích dữ liệu bất thường, tương quan và trực quan hóa dữ liệu.</p>
+<p><strong>Output:</strong> Các thống kê mô tả và biểu đồ giúp hiểu đặc điểm tập dữ liệu.</p>
+<p><strong>Trạng thái thực tế:</strong> SUCCESS</p>
+<p><strong>Input tracking thực tế:</strong></p>
+<pre><code>
+{
+  &quot;file&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\data\\raw\\customer_shopping_behavior.csv&quot;
+}
+</code></pre>
+<p><strong>Output tracking thực tế:</strong></p>
+<pre><code>
+{
+  &quot;rows&quot;: 10000,
+  &quot;columns&quot;: 26,
+  &quot;figures&quot;: [
+    &quot;correlation_heatmap.png&quot;,
+    &quot;outlier_boxplots.png&quot;,
+    &quot;timeseries_trends.png&quot;,
+    &quot;top_products.png&quot;
+  ]
+}
+</code></pre>
+<h3>4.2. Data Preprocessing - Tiền xử lý dữ liệu</h3>
+<p><strong>Mục đích:</strong> Làm sạch và chuyển đổi dữ liệu để phù hợp với quá trình huấn luyện Machine Learning.</p>
+<p><strong>Input:</strong> Dữ liệu mua sắm khách hàng sau giai đoạn EDA.</p>
+<p><strong>Cách thực hiện:</strong> Làm sạch dữ liệu, xử lý biến đầu vào và chia dữ liệu thành Train và Test.</p>
+<p><strong>Output:</strong> Các tập X_train, X_test, y_train và y_test được lưu trong data/processed.</p>
+<p><strong>Trạng thái thực tế:</strong> SUCCESS</p>
+<p><strong>Input tracking thực tế:</strong></p>
+<pre><code>
+{
+  &quot;file&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\data\\raw\\customer_shopping_behavior.csv&quot;
+}
+</code></pre>
+<p><strong>Output tracking thực tế:</strong></p>
+<pre><code>
+{
+  &quot;directory&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\data\\processed&quot;,
+  &quot;description&quot;: &quot;Dữ liệu đã làm sạch và chia Train/Test&quot;
+}
+</code></pre>
+<h3>4.3. Model Training - Huấn luyện mô hình</h3>
+<p><strong>Mục đích:</strong> Xây dựng các mô hình dự đoán số tiền mua sắm của khách hàng.</p>
+<p><strong>Input:</strong> Dữ liệu X_train, y_train và cấu hình trong config.yaml.</p>
+<p><strong>Cách thực hiện:</strong> Huấn luyện Linear Regression, Decision Tree, Random Forest và XGBoost.</p>
+<p><strong>Output:</strong> Các mô hình đã huấn luyện được lưu trong thư mục models.</p>
+<p><strong>Trạng thái thực tế:</strong> SUCCESS</p>
+<p><strong>Input tracking thực tế:</strong></p>
+<pre><code>
+{
+  &quot;directory&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\data\\processed&quot;,
+  &quot;config&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\config.yaml&quot;
+}
+</code></pre>
+<p><strong>Output tracking thực tế:</strong></p>
+<pre><code>
+{
+  &quot;directory&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\models&quot;,
+  &quot;experiment_log&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\reports\\experiment_logs.csv&quot;
+}
+</code></pre>
+<h3>4.4. Model Evaluation - Đánh giá mô hình</h3>
+<p><strong>Mục đích:</strong> Đánh giá và so sánh khả năng dự đoán của các mô hình trên tập Train và Test.</p>
+<p><strong>Input:</strong> Các mô hình đã huấn luyện cùng X_train, X_test, y_train và y_test.</p>
+<p><strong>Cách thực hiện:</strong> Dự đoán trên hai tập dữ liệu, tính MAE, MSE, RMSE, R2 và tạo biểu đồ Diagnostic.</p>
+<p><strong>Output:</strong> Bảng metrics và các biểu đồ đánh giá mô hình.</p>
+<p><strong>Trạng thái thực tế:</strong> SUCCESS</p>
+<p><strong>Input tracking thực tế:</strong></p>
+<pre><code>
+{
+  &quot;directory&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\data\\processed&quot;,
+  &quot;models&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\models&quot;
+}
+</code></pre>
+<p><strong>Output tracking thực tế:</strong></p>
+<pre><code>
+{
+  &quot;metrics&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\reports\\metrics_summary.csv&quot;,
+  &quot;figures&quot;: &quot;C:\\ML\\Lab02_ML_Fi\\docs\\images&quot;
+}
+</code></pre>
+<h2>5. Kết quả đánh giá mô hình</h2>
+<table>
+<tr>
+<th>Run_ID</th>
+<th>Mô hình</th>
+<th>Train MAE</th>
+<th>Test MAE</th>
+<th>Train MSE</th>
+<th>Test MSE</th>
+<th>Train RMSE</th>
+<th>Test RMSE</th>
+<th>Train R2</th>
+<th>Test R2</th>
+</tr>
+<tr>
+<td>20261130_154544_cac28d</td>
+<td>XGBoost</td>
+<td>600.6778919765586</td>
+<td>660.6595990124824</td>
+<td>1233158.1270572583</td>
+<td>1521171.0400897448</td>
+<td>1110.476531520256</td>
+<td>1233.3576286259167</td>
+<td>0.7234862022053863</td>
+<td>0.642494785617694</td>
+</tr>
+<tr>
+<td>20261130_154544_cac28d</td>
+<td>Random_Forest</td>
+<td>680.7924992240232</td>
+<td>803.3967666462803</td>
+<td>1711137.2771806975</td>
+<td>2220554.9401695356</td>
+<td>1308.1044595829103</td>
+<td>1490.1526566662678</td>
+<td>0.6163078710835925</td>
+<td>0.47812576691825337</td>
+</tr>
+<tr>
+<td>20261130_154544_cac28d</td>
+<td>Decision_Tree</td>
+<td>855.8707374321323</td>
+<td>936.3706514862597</td>
+<td>2338750.4733456806</td>
+<td>2727571.218909402</td>
+<td>1529.2973789769212</td>
+<td>1651.5360180478663</td>
+<td>0.47557676400997595</td>
+<td>0.35896693556453463</td>
+</tr>
+<tr>
+<td>20261130_154544_cac28d</td>
+<td>Linear_Regression</td>
+<td>1133.5667667747844</td>
+<td>1115.118882319766</td>
+<td>3466187.8213808443</td>
+<td>3371461.5028260327</td>
+<td>1861.7700774748864</td>
+<td>1836.153997579188</td>
+<td>0.22276897234043658</td>
+<td>0.20764001181721026</td>
+</tr>
+</table>
+<h2>6. Mô hình tốt nhất</h2>
+<ul>
+<li>Mô hình: <strong>XGBoost</strong></li>
+<li>Test RMSE: <strong>1233.3576286259167</strong></li>
+</ul>
+<p>Mô hình tốt nhất được xác định dựa trên Test RMSE. Giá trị RMSE càng thấp thì sai số dự đoán trên tập Test càng nhỏ.</p>
+<h2>7. Biểu đồ và giải thích kết quả</h2>
+<h3>7.1. EDA</h3>
+<h4>Correlation Heatmap</h4>
+<p><img alt="Correlation Heatmap" src="figures/20261130_154544_cac28d/eda/correlation_heatmap.png"></p>
+<p><strong>Tên file:</strong> <code>correlation_heatmap.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Ma trận nhiệt thể hiện mức độ tương quan giữa các thuộc tính. Màu sắc giúp nhận biết các cặp biến có tương quan mạnh hoặc yếu.</p>
+<h4>Outlier Boxplots</h4>
+<p><img alt="Outlier Boxplots" src="figures/20261130_154544_cac28d/eda/outlier_boxplots.png"></p>
+<p><strong>Tên file:</strong> <code>outlier_boxplots.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ Boxplot thể hiện phân bố dữ liệu và các giá trị ngoại lệ của những thuộc tính được khảo sát.</p>
+<h4>Timeseries Trends</h4>
+<p><img alt="Timeseries Trends" src="figures/20261130_154544_cac28d/eda/timeseries_trends.png"></p>
+<p><strong>Tên file:</strong> <code>timeseries_trends.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ thể hiện xu hướng thay đổi của dữ liệu theo thời gian, giúp quan sát các biến động trong hoạt động mua sắm.</p>
+<h4>Top Products</h4>
+<p><img alt="Top Products" src="figures/20261130_154544_cac28d/eda/top_products.png"></p>
+<p><strong>Tên file:</strong> <code>top_products.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ thể hiện các sản phẩm hoặc nhóm sản phẩm có số lượng mua cao, giúp nhận biết những mặt hàng nổi bật.</p>
+<h3>7.2. Preprocessing</h3>
+<h4>Feature Mean Overview</h4>
+<p><img alt="Feature Mean Overview" src="figures/20261130_154544_cac28d/preprocessing/feature_mean_overview.png"></p>
+<p><strong>Tên file:</strong> <code>feature_mean_overview.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ thể hiện giá trị trung bình của các đặc trưng trong tập dữ liệu Train.</p>
+<h4>Target Distribution Summary</h4>
+<p><img alt="Target Distribution Summary" src="figures/20261130_154544_cac28d/preprocessing/target_distribution_summary.png"></p>
+<p><strong>Tên file:</strong> <code>target_distribution_summary.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ thể hiện phân bố của biến mục tiêu sau khi thực hiện biến đổi log1p.</p>
+<h4>Train Test Distribution</h4>
+<p><img alt="Train Test Distribution" src="figures/20261130_154544_cac28d/preprocessing/train_test_distribution.png"></p>
+<p><strong>Tên file:</strong> <code>train_test_distribution.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ so sánh số lượng mẫu dữ liệu trong tập Train và Test.</p>
+<h3>7.3. Training</h3>
+<h4>Trained Models Overview</h4>
+<p><img alt="Trained Models Overview" src="figures/20261130_154544_cac28d/training/trained_models_overview.png"></p>
+<p><strong>Tên file:</strong> <code>trained_models_overview.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ tổng quan các mô hình đã được huấn luyện và lưu trữ.</p>
+<h4>Training Configuration</h4>
+<p><img alt="Training Configuration" src="figures/20261130_154544_cac28d/training/training_configuration.png"></p>
+<p><strong>Tên file:</strong> <code>training_configuration.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ thể hiện các thông số cấu hình được sử dụng trong quá trình huấn luyện mô hình.</p>
+<h3>7.4. Evaluation</h3>
+<h4>Correlation Heatmap</h4>
+<p><img alt="Correlation Heatmap" src="figures/20261130_154544_cac28d/evaluation/correlation_heatmap.png"></p>
+<p><strong>Tên file:</strong> <code>correlation_heatmap.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Ma trận nhiệt thể hiện mức độ tương quan giữa các thuộc tính. Màu sắc giúp nhận biết các cặp biến có tương quan mạnh hoặc yếu.</p>
+<h4>Diagnostic Decision Tree Test</h4>
+<p><img alt="Diagnostic Decision Tree Test" src="figures/20261130_154544_cac28d/evaluation/diagnostic_decision_tree_test.png"></p>
+<p><strong>Tên file:</strong> <code>diagnostic_decision_tree_test.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ minh họa kết quả của giai đoạn tương ứng trong Pipeline.</p>
+<h4>Diagnostic Decision Tree Train</h4>
+<p><img alt="Diagnostic Decision Tree Train" src="figures/20261130_154544_cac28d/evaluation/diagnostic_decision_tree_train.png"></p>
+<p><strong>Tên file:</strong> <code>diagnostic_decision_tree_train.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ minh họa kết quả của giai đoạn tương ứng trong Pipeline.</p>
+<h4>Diagnostic Linear Regression Test</h4>
+<p><img alt="Diagnostic Linear Regression Test" src="figures/20261130_154544_cac28d/evaluation/diagnostic_linear_regression_test.png"></p>
+<p><strong>Tên file:</strong> <code>diagnostic_linear_regression_test.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ minh họa kết quả của giai đoạn tương ứng trong Pipeline.</p>
+<h4>Diagnostic Linear Regression Train</h4>
+<p><img alt="Diagnostic Linear Regression Train" src="figures/20261130_154544_cac28d/evaluation/diagnostic_linear_regression_train.png"></p>
+<p><strong>Tên file:</strong> <code>diagnostic_linear_regression_train.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ minh họa kết quả của giai đoạn tương ứng trong Pipeline.</p>
+<h4>Diagnostic Random Forest Test</h4>
+<p><img alt="Diagnostic Random Forest Test" src="figures/20261130_154544_cac28d/evaluation/diagnostic_random_forest_test.png"></p>
+<p><strong>Tên file:</strong> <code>diagnostic_random_forest_test.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ minh họa kết quả của giai đoạn tương ứng trong Pipeline.</p>
+<h4>Diagnostic Random Forest Train</h4>
+<p><img alt="Diagnostic Random Forest Train" src="figures/20261130_154544_cac28d/evaluation/diagnostic_random_forest_train.png"></p>
+<p><strong>Tên file:</strong> <code>diagnostic_random_forest_train.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ minh họa kết quả của giai đoạn tương ứng trong Pipeline.</p>
+<h4>Diagnostic Xgboost Test</h4>
+<p><img alt="Diagnostic Xgboost Test" src="figures/20261130_154544_cac28d/evaluation/diagnostic_xgboost_test.png"></p>
+<p><strong>Tên file:</strong> <code>diagnostic_xgboost_test.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ minh họa kết quả của giai đoạn tương ứng trong Pipeline.</p>
+<h4>Diagnostic Xgboost Train</h4>
+<p><img alt="Diagnostic Xgboost Train" src="figures/20261130_154544_cac28d/evaluation/diagnostic_xgboost_train.png"></p>
+<p><strong>Tên file:</strong> <code>diagnostic_xgboost_train.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ minh họa kết quả của giai đoạn tương ứng trong Pipeline.</p>
+<h4>Outlier Boxplots</h4>
+<p><img alt="Outlier Boxplots" src="figures/20261130_154544_cac28d/evaluation/outlier_boxplots.png"></p>
+<p><strong>Tên file:</strong> <code>outlier_boxplots.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ Boxplot thể hiện phân bố dữ liệu và các giá trị ngoại lệ của những thuộc tính được khảo sát.</p>
+<h4>Timeseries Trends</h4>
+<p><img alt="Timeseries Trends" src="figures/20261130_154544_cac28d/evaluation/timeseries_trends.png"></p>
+<p><strong>Tên file:</strong> <code>timeseries_trends.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ thể hiện xu hướng thay đổi của dữ liệu theo thời gian, giúp quan sát các biến động trong hoạt động mua sắm.</p>
+<h4>Top Products</h4>
+<p><img alt="Top Products" src="figures/20261130_154544_cac28d/evaluation/top_products.png"></p>
+<p><strong>Tên file:</strong> <code>top_products.png</code></p>
+<p><strong>Ý nghĩa biểu đồ:</strong> Biểu đồ thể hiện các sản phẩm hoặc nhóm sản phẩm có số lượng mua cao, giúp nhận biết những mặt hàng nổi bật.</p>
+<h2>8. Nhật ký thực thi</h2>
+<p>Log ghi lại quá trình thực hiện Pipeline, bao gồm thông tin các giai đoạn và lỗi nếu có.</p>
+<pre><code>
+
+EDA completed: 10000 rows, 26 columns
+
+
+======================== PREPROCESSING ========================
+Đang làm sạch dữ liệu: Xử lý missing values...
+Đang trích xuất đặc trưng thời gian...
+Đang chia tách Train/Test (80-20)...
+Đang mã hóa và tạo đặc trưng Lịch sử (Aggregate Features)...
+    -&gt; [OK] Kiểm tra rò rỉ: Dữ liệu an toàn.
+[*] Đang lưu các ma trận và từ điển mappings vào C:\ML\Lab02_ML_Fi\data\processed...
+
+ ĐÃ HOÀN TẤT TIỀN XỬ LÝ NÂNG CAO!
+    - Kích thước tập X_train: (8000, 16)
+    - Kích thước tập X_test:  (2000, 16)
+
+
+======================== TRAINING ========================
+ Đang đọc cấu hình siêu tham số từ config.yaml...
+ Đang tải X_train và y_train từ C:\ML\Lab02_ML_Fi\data/processed...
+
+============================================================
+        BẮT ĐẦU HUẤN LUYỆN 4 MÔ HÌNH (FROM SCRATCH)         
+============================================================
+  [1/4] Đang huấn luyện Linear Regression... XONG! (Mất 0.00s) -&gt; Đã lưu linear_regression.pkl
+  [2/4] Đang huấn luyện Decision Tree... XONG! (Mất 0.01s) -&gt; Đã lưu decision_tree.pkl
+  [3/4] Đang huấn luyện Random Forest... [*] Đang huấn luyện Random Forest bằng Joblib...
+XONG! (Mất 6.28s) -&gt; Đã lưu random_forest.pkl
+  [4/4] Đang huấn luyện XGBoost... XONG! (Mất 0.92s) -&gt; Đã lưu xgboost.pkl
+------------------------------------------------------------
+ Đang ghi log thử nghiệm vào C:\ML\Lab02_ML_Fi\reports/experiment_logs.csv...
+
+ ĐÃ HOÀN TẤT HUẤN LUYỆN!
+    - Tổng thời gian huấn luyện: 7.22 giây
+    - Toàn bộ mô hình nằm tại: C:\ML\Lab02_ML_Fi\models
+
+
+======================== EVALUATION ========================
+ Đang tải dữ liệu Train và Test từ C:\ML\Lab02_ML_Fi\data\processed...
+
+ ĐANG ĐÁNH GIÁ CÁC MÔ HÌNH (TRAIN vs TEST)...
+    -&gt; Đang chạy dự đoán với Linear_Regression...
+    -&gt; Đang chạy dự đoán với Decision_Tree...
+    -&gt; Đang chạy dự đoán với Random_Forest...
+    -&gt; Đang chạy dự đoán với XGBoost...
+
+=====================================================================================
+================ BẢNG XẾP HẠNG HIỆU NĂNG CÁC MÔ HÌNH (TRAIN vs TEST) ================
+=====================================================================================
+| Run_ID                 | Mô hình           |   Train MAE |   Test MAE |    Train MSE |     Test MSE |   Train RMSE |   Test RMSE |   Train R2 |   Test R2 |
+|:-----------------------|:------------------|------------:|-----------:|-------------:|-------------:|-------------:|------------:|-----------:|----------:|
+| 20261130_154544_cac28d | XGBoost           |    600.6779 |   660.6596 | 1233158.1271 | 1521171.0401 |    1110.4765 |   1233.3576 |     0.7235 |    0.6425 |
+| 20261130_154544_cac28d | Random_Forest     |    680.7925 |   803.3968 | 1711137.2772 | 2220554.9402 |    1308.1045 |   1490.1527 |     0.6163 |    0.4781 |
+| 20261130_154544_cac28d | Decision_Tree     |    855.8707 |   936.3707 | 2338750.4733 | 2727571.2189 |    1529.2974 |   1651.5360 |     0.4756 |    0.3590 |
+| 20261130_154544_cac28d | Linear_Regression |   1133.5668 |  1115.1189 | 3466187.8214 | 3371461.5028 |    1861.7701 |   1836.1540 |     0.2228 |    0.2076 |
+=====================================================================================
+
+ KẾT LUẬN: XGBoost là mô hình tốt nhất thực tế với Test R2 = 0.6425
+
+ Biểu đồ đánh giá đã được lưu tại: C:\ML\Lab02_ML_Fi\docs\images
+
+</code></pre>
+<p>---</p>
+<p>Báo cáo được tạo tự động từ dữ liệu tracking, metrics, biểu đồ và log của Lab02.</p>
+</body>
+</html>

@@ -19,34 +19,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Du lieu da tien xu ly
-data/processed/*
-!data/processed/.gitkeep
-
-# Mo hinh da huan luyen
-models/*
-!models/.keep
-
-# Log va trang thai pipeline
-logs/*
-!logs/.gitkeep
-
-progress_results/*
-!progress_results/.gitkeep
-
-# Ket qua danh gia tu dong
-reports/experiment_logs.csv
-reports/metrics_summary.csv
-
-# Bao cao sinh tu dong
-reports/report_*.md
-reports/report_*.html
-reports/report_*.pdf
-
-# Hinh anh ket qua sinh tu dong
-reports/figures/*
-!reports/figures/.gitkeep
-
 # File tam va ket qua kiem thu
 *.log
 .coverage
