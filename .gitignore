@@ -1,21 +1,39 @@
+# Python
+.venv/
 venv/
 env/
-.env
+__pycache__/
+*.pyc
+*.pkl
 
-data/processed/*
-!data/processed/.gitkeep
-
-models/*
-!models/.gitkeep
-
+# Jupyter
 .ipynb_checkpoints/
 
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-
+# IDE
 .vscode/
 .idea/
+
+# OS
 .DS_Store
 Thumbs.db
+
+# Runtime logs
+/logs/*
+!/logs/.gitkeep
+
+# Pipeline tracking results
+/progress_results/*
+!/progress_results/.gitkeep
+
+# Processed data
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Models
+/models/*
+!/models/.keep
+
+# Temporary files
+*.log
+.coverage
+htmlcov/

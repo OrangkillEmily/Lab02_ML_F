@@ -1,7 +1,16 @@
 paths:
+  raw_data: "data/raw/customer_shopping_behavior.csv"
   processed_data: "data/processed"
   models_dir: "models"
-  log_file: "docs/experiment_logs.csv"
+  log_file: "reports/experiment_logs.csv"
+  metrics_file: "reports/metrics_summary.csv"
+  logs_dir: "logs"
+  progress_dir: "progress_results"
+  reports_dir: "reports"
+
+preprocessing:
+  test_size: 0.2
+  random_state: 42
 
 hyperparameters:
   # 1. Linear Regression

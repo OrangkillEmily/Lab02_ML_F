@@ -67,14 +67,15 @@ def plot_top_selling_products(df, output_dir):
     # Tính theo danh mục Item Purchased thay vì StockCode/Description
     top_products = df.groupby('Item Purchased')['Quantity'].sum().sort_values(ascending=False).head(10)
     
-    plt.figure(figsize=(12, 6))
-    sns.barplot(x=top_products.values, y=top_products.index, palette='viridis')
-    plt.title('Top 10 Sản phẩm bán chạy nhất', fontsize=14)
-    plt.xlabel('Tổng số lượng')
-    plt.ylabel('Sản phẩm')
-    plt.tight_layout()
-    plt.savefig(os.path.join(output_dir, 'top_products.png'))
-    plt.close()
+    fig, ax = plt.subplots(figsize=(12, 6))
+    ax.barh(top_products.index.astype(str), top_products.values)
+    ax.invert_yaxis()
+    ax.set_title('Top 10 Sản phẩm bán chạy nhất', fontsize=14)
+    ax.set_xlabel('Tổng số lượng')
+    ax.set_ylabel('Sản phẩm')
+    fig.tight_layout()
+    fig.savefig(os.path.join(output_dir, 'top_products.png'), dpi=150)
+    plt.close(fig)
 
 def plot_timeseries_rolling_mean(df, output_dir):
     print("Đang vẽ phân tích chuỗi thời gian (Rolling Means)...")
@@ -101,3 +102,21 @@ def plot_timeseries_rolling_mean(df, output_dir):
     plt.tight_layout()
     plt.savefig(os.path.join(output_dir, 'timeseries_trends.png'))
     plt.close()
+
+def main():
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.dirname(current_dir)
+    raw_path = os.path.join(project_root, "data", "raw", "customer_shopping_behavior.csv")
+    output_dir = os.path.join(project_root, "docs", "images")
+    ensure_dir(output_dir)
+    df = basic_clean_for_eda(load_data(raw_path))
+    print_outlier_analysis(df)
+    plot_outlier_boxplots(df, output_dir)
+    plot_correlation_heatmap(df, output_dir)
+    plot_top_selling_products(df, output_dir)
+    plot_timeseries_rolling_mean(df, output_dir)
+    print(f"EDA figures saved to: {output_dir}")
+
+
+if __name__ == "__main__":
+    main()

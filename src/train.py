@@ -4,6 +4,10 @@ import pickle
 import pandas as pd
 import time
 from datetime import datetime
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 # Nạp 4 thuật toán từ src/models
 from src.models.linear_regression import LinearRegression
@@ -34,6 +38,7 @@ def log_experiment(log_file, hyperparams, execution_times):
         os.makedirs(log_dir)
 
     log_entry = {
+        "Run_ID": os.environ.get("LAB02_RUN_ID", "MANUAL"),
         "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "LR_Params": str(hyperparams.get('linear_regression', {})),
         "DT_Params": str(hyperparams.get('decision_tree', {})),

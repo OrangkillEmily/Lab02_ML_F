@@ -2,7 +2,13 @@ import os
 import pandas as pd
 import numpy as np
 import pickle
+import sys
+
 from src.utils import train_test_split_custom
+
+# Configure UTF-8 encoding
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
 # Cập nhật danh sách Cột Cấm: Ngăn chặn tuyệt đối việc rò rỉ biến mục tiêu hoặc ID vào tập huấn luyện
 FORBIDDEN_COLUMNS = ['Transaction ID', 'Customer ID', 'Item Purchased', 'Purchase Amount (₹)']
