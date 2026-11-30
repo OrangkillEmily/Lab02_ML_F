@@ -1,25 +1,39 @@
-# Moi truong Python
+# Python
+.venv/
 venv/
 env/
-.venv/
-.env
-.env.*
-!.env.example
-
-# Python cache
 __pycache__/
-*.py[cod]
-*.pyo
-.pytest_cache/
+*.pyc
+*.pkl
+
+# Jupyter
 .ipynb_checkpoints/
 
-# IDE va he dieu hanh
+# IDE
 .vscode/
 .idea/
+
+# OS
 .DS_Store
 Thumbs.db
 
-# File tam va ket qua kiem thu
+# Runtime logs
+/logs/*
+!/logs/.gitkeep
+
+# Pipeline tracking results
+/progress_results/*
+!/progress_results/.gitkeep
+
+# Processed data
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Models
+/models/*
+!/models/.keep
+
+# Temporary files
 *.log
 .coverage
 htmlcov/
