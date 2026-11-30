@@ -6,6 +6,11 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from src.utils import calculate_mae, calculate_mse, calculate_rmse, calculate_r2
 
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 def load_model(filepath):
     """Hàm nạp mô hình từ file .pkl"""
     with open(filepath, 'rb') as f:
@@ -133,6 +138,16 @@ def main():
         results_df = pd.DataFrame(results)
         # Sắp xếp theo Test RMSE từ thấp đến cao (thấp nhất là tốt nhất)
         results_df = results_df.sort_values(by='Test RMSE').reset_index(drop=True)
+
+        from datetime import datetime
+        run_id = os.environ.get("LAB02_RUN_ID", datetime.now().strftime("%Y%m%d_%H%M%S"))
+        results_df.insert(0, "Run_ID", run_id)
+        metrics_path = os.path.join(project_root, "reports", "metrics_summary.csv")
+        os.makedirs(os.path.dirname(metrics_path), exist_ok=True)
+        results_df.to_csv(
+            metrics_path, mode="a", header=not os.path.exists(metrics_path),
+            index=False, encoding="utf-8-sig"
+        )
         
         print("\n" + "="*85)
         print(" BẢNG XẾP HẠNG HIỆU NĂNG CÁC MÔ HÌNH (TRAIN vs TEST) ".center(85, '='))
